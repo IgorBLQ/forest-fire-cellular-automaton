@@ -27,7 +27,7 @@ The project culminates in a scientific-style article supported by reproducible s
 - Implement wildfire propagation using Cellular Automata  
 - Introduce probabilistic ignition rules  
 - Incorporate environmental factors (humidity and wind)  
-- Perform ensemble simulations (30 runs per condition)  
+- Perform ensemble simulations (200 runs per condition)  
 - Compute statistical metrics (mean and standard deviation)  
 - Generate publication-style figures  
 - Ensure full reproducibility  
@@ -85,7 +85,7 @@ Interpretation:
 - Grid size: `100 × 100`
 - Initial tree density: `0.7`
 - Wind vector: `(0, 1)` (constant wind blowing to the right; vectors use `(row, column)` coordinates)
-- 30 independent simulations per humidity level
+- 200 independent simulations per humidity level
 - Fixed random seed for reproducibility
 
 ### Humidity Levels Tested
@@ -98,17 +98,26 @@ Interpretation:
 
 ## 📈 Results
 
-| Humidity | Mean Burned Area | Standard Deviation |
-|----------|-----------------|-------------------|
-| 0.2      | 15.47           | 19.50             |
-| 0.5      | 4.50            | 4.16              |
-| 0.8      | 1.43            | 0.92              |
+| Humidity | Mean Burned Area (cells) | Standard Deviation |
+|----------|--------------------------|--------------------|
+| 0.2      | 11.38                    | 15.87              |
+| 0.5      | 3.30                     | 3.52               |
+| 0.8      | 1.42                     | 0.76               |
+
+![Effect of humidity on burned area](results/figures/humidity_analysis.png)
 
 ### Observations
 
 - Monotonic decrease in burned area as humidity increases.
-- Higher stochastic variance at low humidity.
+- Higher stochastic variance at low humidity: the standard deviation is larger than the mean.
 - Indication of near-critical behavior in low moisture regime.
+- With these parameters the fire usually dies out after a few steps, out of roughly 7,000 trees,
+  which suggests the model operates below the percolation threshold.
+
+> **Note:** the article in `docs/` was written before two bugs were fixed (the wind pushed the fire
+> backwards, and the grid border never burned) and before the number of runs was raised from 30
+> to 200. Its numbers differ from the table above; the conclusion that humidity reduces the burned
+> area still holds.
 
 ---
 
@@ -120,7 +129,7 @@ forest-fire-cellular-automaton/
 ├── tests/                  # Automated tests (pytest)
 ├── scripts/                # Development tools (commit message linter)
 │   ├── model.py            # Core cellular automaton implementation
-│   ├── experiments.py      # Ensemble simulations (30 runs per humidity level)
+│   ├── experiments.py      # Ensemble simulations (200 runs per humidity level)
 │   ├── analysis.py         # Time series of a single run and comparison plots
 │   ├── animation.py        # Animated visualization of the fire spread
 │   └── paths.py            # Output folders
@@ -153,12 +162,18 @@ python -m forest_fire.experiments
 
 This will automatically:
 
-- run 30 simulations per humidity level;
+- run 200 simulations per humidity level;
 - compute the mean and standard deviation of the burned area;
 - save `results/data/humidity_summary.csv`;
 - save `results/figures/humidity_analysis.png`.
 
-**3. Watch the animation**
+**3. Regenerate the time series and the comparison plot**
+
+```bash
+python -m forest_fire.analysis
+```
+
+**4. Watch the animation**
 
 ```bash
 python -m forest_fire.animation
@@ -187,7 +202,7 @@ The experiments use a fixed random seed:
 np.random.seed(42)
 ```
 
-Running the experiments again produces the same `humidity_summary.csv`.
+Running the scripts again produces the same files in `results/`.
 
 ## 🤝 Contributing
 

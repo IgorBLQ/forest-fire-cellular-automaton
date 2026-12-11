@@ -4,7 +4,9 @@ import matplotlib.pyplot as plt
 from forest_fire.model import ForestFireModel
 from forest_fire.paths import DATA_DIR, FIGURES_DIR
 
-np.random.seed(42)
+SEED = 42
+HUMIDITY_LEVELS = [0.2, 0.5, 0.8]
+RUNS_PER_LEVEL = 200
 
 def run_multiple_simulations(humidity, runs=30, size=100):
 
@@ -27,11 +29,11 @@ def run_multiple_simulations(humidity, runs=30, size=100):
 
 def main():
 
-    humidities = [0.2, 0.5, 0.8]
+    np.random.seed(SEED)
     results = []
 
-    for h in humidities:
-        mean, std = run_multiple_simulations(h, runs=30)
+    for h in HUMIDITY_LEVELS:
+        mean, std = run_multiple_simulations(h, runs=RUNS_PER_LEVEL)
         results.append([h, mean, std])
         print(f"H={h} → mean={mean:.2f}, std={std:.2f}")
 
