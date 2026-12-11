@@ -24,3 +24,4 @@ include = ["forest_fire*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
