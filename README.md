@@ -118,6 +118,7 @@ Interpretation:
 forest-fire-cellular-automaton/
 ├── forest_fire/            # Python package
 ├── tests/                  # Automated tests (pytest)
+├── scripts/                # Development tools (commit message linter)
 │   ├── model.py            # Core cellular automaton implementation
 │   ├── experiments.py      # Ensemble simulations (30 runs per humidity level)
 │   ├── analysis.py         # Time series of a single run and comparison plots
@@ -129,6 +130,7 @@ forest-fire-cellular-automaton/
 ├── docs/
 │   └── wildfire-propagation-article.pdf   # Scientific article
 ├── pyproject.toml          # Dependencies and project configuration
+├── CONTRIBUTING.md         # Development setup and commit convention
 ├── LICENSE
 └── README.md
 ```
@@ -186,6 +188,10 @@ np.random.seed(42)
 ```
 
 Running the experiments again produces the same `humidity_summary.csv`.
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and the commit message convention.
 
 # 🤖 LLM-Assisted Research Workflow
 ## An important aspect of this project was the structured use of a Large Language Model (LLM) as an intellectual assistant during development.
