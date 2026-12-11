@@ -40,8 +40,8 @@ class ForestFireModel:
     def step(self):
         new_grid = self.grid.copy()
         
-        for i in range(1, self.size - 1):
-            for j in range(1, self.size - 1):
+        for i in range(self.size):
+            for j in range(self.size):
                 
                 if self.grid[i, j] == TREE:
                     ignition_probability = 0
@@ -53,6 +53,10 @@ class ForestFireModel:
                                 continue
                                 
                             ni, nj = i + di, j + dj
+
+                            # vizinhos fora da grade não existem
+                            if not (0 <= ni < self.size and 0 <= nj < self.size):
+                                continue
                             
                             if self.grid[ni, nj] == BURNING:
                                 
