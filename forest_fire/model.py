@@ -6,6 +6,13 @@ BURNING = 2
 BURNED = 3
 
 class ForestFireModel:
+    """Probabilistic forest fire cellular automaton.
+
+    The wind is a vector in (row, column) coordinates, like the grid:
+    (0, 1) blows to the right, (0, -1) to the left, (1, 0) down and
+    (-1, 0) up.
+    """
+
     def __init__(self, size=100, tree_density=0.7, base_prob=0.3,
                  wind=(0, 1), wind_strength=0.5,
                  fixed_humidity=None):
