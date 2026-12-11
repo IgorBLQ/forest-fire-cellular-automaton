@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from model import ForestFireModel
+from forest_fire.model import ForestFireModel
+from forest_fire.paths import DATA_DIR, FIGURES_DIR
 
 np.random.seed(42)
 
@@ -35,7 +36,8 @@ def main():
         print(f"H={h} → mean={mean:.2f}, std={std:.2f}")
 
     df = pd.DataFrame(results, columns=["humidity", "mean_burned", "std_burned"])
-    df.to_csv("humidity_summary.csv", index=False)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(DATA_DIR / "humidity_summary.csv", index=False)
 
     # Plot
     plt.figure()
@@ -44,7 +46,8 @@ def main():
     plt.xlabel("Humidity")
     plt.ylabel("Final Burned Area")
     plt.title("Effect of Humidity on Fire Spread")
-    plt.savefig("humidity_analysis.png")
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    plt.savefig(FIGURES_DIR / "humidity_analysis.png")
     plt.show()
 
 
