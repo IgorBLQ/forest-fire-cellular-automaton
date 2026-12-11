@@ -43,3 +43,15 @@ def test_tree_density_is_close_to_the_requested_value():
     fraction_of_trees = np.mean(model.grid == TREE)
 
     assert abs(fraction_of_trees - 0.7) < 0.02
+
+
+def test_wind_vector_is_normalized():
+    model = ForestFireModel(size=10, wind=(3, 4))
+
+    assert np.allclose(model.wind, [0.6, 0.8])
+
+
+def test_zero_wind_stays_zero():
+    model = ForestFireModel(size=10, wind=(0, 0))
+
+    assert np.allclose(model.wind, [0, 0])
