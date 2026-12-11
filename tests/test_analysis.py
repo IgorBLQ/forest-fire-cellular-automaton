@@ -34,3 +34,15 @@ def test_comparison_plot_uses_log_scale(output_dirs):
 
     assert plt.gca().get_yscale() == "log"
     assert (figures_dir / "comparison_plot.png").exists()
+
+
+def test_time_series_is_saved_until_the_fire_goes_out(output_dirs):
+    data_dir, _ = output_dirs
+
+    analysis.run_simulation(humidity=1.0, filename="series.csv")
+
+    series = pd.read_csv(data_dir / "series.csv")
+    assert list(series.columns) == ["time", "burning", "burned", "trees"]
+    # with humidity 1 nothing ignites: one burning cell, then it burns out
+    assert series["burning"].tolist() == [1, 0]
+    assert series["burned"].tolist() == [0, 1]
