@@ -38,3 +38,12 @@ def test_tree_upwind_never_catches_fire(make_model):
     model.step()
 
     assert model.grid[1, 0] == TREE
+
+
+def test_default_wind_blows_to_the_right():
+    from forest_fire.model import ForestFireModel
+
+    model = ForestFireModel(size=5)
+
+    # vectors use (row, column) coordinates: (0, 1) points to the right
+    assert tuple(model.wind) == (0, 1)
