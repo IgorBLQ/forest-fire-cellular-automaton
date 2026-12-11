@@ -49,3 +49,20 @@ def plot_comparison(file1, file2, label1="No Wind", label2="Wind"):
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     plt.savefig(FIGURES_DIR / "comparison_plot.png", dpi=300)
     plt.show()
+
+
+def main():
+    """Regenerate every time series in results/data and the comparison plot."""
+    np.random.seed(42)
+
+    run_simulation(wind=(0, 0), filename="no_wind.csv")
+    run_simulation(wind=(0, 1), filename="wind_right.csv")
+    run_simulation(humidity=0.2, filename="low_humidity.csv")
+    run_simulation(humidity=0.5, filename="intermediate.csv")
+    run_simulation(humidity=0.8, filename="high_humidity.csv")
+
+    plot_comparison("no_wind.csv", "wind_right.csv")
+
+
+if __name__ == "__main__":
+    main()
