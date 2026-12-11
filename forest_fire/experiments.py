@@ -6,7 +6,7 @@ from forest_fire.paths import DATA_DIR, FIGURES_DIR
 
 SEED = 42
 HUMIDITY_LEVELS = [0.2, 0.5, 0.8]
-RUNS_PER_LEVEL = 30
+RUNS_PER_LEVEL = 200
 
 def run_multiple_simulations(humidity, runs=30, size=100):
 
