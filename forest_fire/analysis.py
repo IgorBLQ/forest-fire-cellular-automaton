@@ -32,14 +32,11 @@ def run_simulation(steps=150, wind=(0, 1), humidity=None, filename="results.csv"
 import matplotlib.pyplot as plt
 
 def plot_comparison(file1, file2, label1="No Wind", label2="Wind"):
-    plt.yscale("log")
-
-    plt.ylim(0, 50)
-
     df1 = pd.read_csv(DATA_DIR / file1)
     df2 = pd.read_csv(DATA_DIR / file2)
 
     plt.figure(figsize=(8,6))
+    plt.yscale("log")
     
     plt.plot(df1["time"], df1["burned"], label=label1)
     plt.plot(df2["time"], df2["burned"], label=label2)
