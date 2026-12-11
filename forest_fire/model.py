@@ -60,7 +60,8 @@ class ForestFireModel:
                             
                             if self.grid[ni, nj] == BURNING:
                                 
-                                direction = np.array([di, dj])
+                                # direction the fire travels: from the burning neighbor to this tree
+                                direction = np.array([-di, -dj])
                                 direction = direction / np.linalg.norm(direction)
                                 
                                 wind_factor = 1 + self.wind_strength * np.dot(self.wind, direction)
