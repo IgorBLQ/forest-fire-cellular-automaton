@@ -1,6 +1,8 @@
 # 🔥 Forest Fire Cellular Automaton  
 ### Probabilistic Modeling of Wildfire Propagation with Humidity and Wind
 
+[![Tests](https://github.com/IgorBLQ/forest-fire-cellular-automaton/actions/workflows/tests.yml/badge.svg)](https://github.com/IgorBLQ/forest-fire-cellular-automaton/actions/workflows/tests.yml)
+
 ---
 
 ## 📌 Overview
@@ -115,6 +117,7 @@ Interpretation:
 ```
 forest-fire-cellular-automaton/
 ├── forest_fire/            # Python package
+├── tests/                  # Automated tests (pytest)
 │   ├── model.py            # Core cellular automaton implementation
 │   ├── experiments.py      # Ensemble simulations (30 runs per humidity level)
 │   ├── analysis.py         # Time series of a single run and comparison plots
@@ -158,6 +161,21 @@ This will automatically:
 ```bash
 python -m forest_fire.animation
 ```
+
+## 🧪 Tests
+
+The model is covered by automated tests written with [pytest](https://pytest.org), which run on every push and pull request through GitHub Actions.
+
+```bash
+pytest
+```
+
+| File | What it checks |
+|---|---|
+| `tests/test_initialization.py` | Grid size, initial fire at the center, tree density, wind normalization |
+| `tests/test_transitions.py` | State transitions: burning → burned, empty cells never burn |
+| `tests/test_ignition.py` | Fire spread to the 8 neighbors and the effect of humidity |
+| `tests/test_reproducibility.py` | Same seed → same simulation |
 
 ## 🔁 Reproducibility
 
