@@ -21,3 +21,25 @@ def test_other_cells_are_empty_or_tree():
     model.grid[10, 10] = TREE  # ignora a célula central, que começa em chamas
 
     assert set(np.unique(model.grid)) <= {EMPTY, TREE}
+
+
+def test_density_zero_creates_no_trees():
+    model = ForestFireModel(size=20, tree_density=0.0)
+
+    assert np.sum(model.grid == TREE) == 0
+
+
+def test_density_one_fills_the_grid_with_trees():
+    model = ForestFireModel(size=20, tree_density=1.0)
+
+    # todas as células são árvores, exceto a central, que está em chamas
+    assert np.sum(model.grid == TREE) == 20 * 20 - 1
+
+
+def test_tree_density_is_close_to_the_requested_value():
+    np.random.seed(0)
+    model = ForestFireModel(size=100, tree_density=0.7)
+
+    fraction_of_trees = np.mean(model.grid == TREE)
+
+    assert abs(fraction_of_trees - 0.7) < 0.02
