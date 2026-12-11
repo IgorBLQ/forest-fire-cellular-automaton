@@ -111,42 +111,63 @@ Interpretation:
 ---
 
 ## 📁 Project Structure
+
+```
 forest-fire-cellular-automaton/
-│
-├── model.py # Core cellular automaton implementation
-├── analysis.py # Supporting analysis tools
-├── experiments.py # Automated ensemble simulations
-├── comma-separeted values # Statistical results
-├── results # Generated figures
-├── Wilfire Propagation A Probabilistic Cellular Automaton Approach # Scientific article 
-└── README.md # Project documentation
+├── forest_fire/            # Python package
+│   ├── model.py            # Core cellular automaton implementation
+│   ├── experiments.py      # Ensemble simulations (30 runs per humidity level)
+│   ├── analysis.py         # Time series of a single run and comparison plots
+│   ├── animation.py        # Animated visualization of the fire spread
+│   └── paths.py            # Output folders
+├── results/
+│   ├── data/               # Generated CSV files
+│   └── figures/            # Generated figures
+├── docs/
+│   └── wildfire-propagation-article.pdf   # Scientific article
+├── pyproject.toml          # Dependencies and project configuration
+├── LICENSE
+└── README.md
+```
 
 ## 🚀 How to Run
-1️⃣ Install Dependencies
-Bash
 
-pip install numpy pandas matplotlib
-2️⃣ Run the Experiments
-Bash
+**1. Create a virtual environment and install the project**
 
-python experiments.py
+```bash
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+```
+
+**2. Run the experiments**
+
+```bash
+python -m forest_fire.experiments
+```
+
 This will automatically:
 
-Run 30 simulations per humidity level.
+- run 30 simulations per humidity level;
+- compute the mean and standard deviation of the burned area;
+- save `results/data/humidity_summary.csv`;
+- save `results/figures/humidity_analysis.png`.
 
-Compute mean and standard deviation.
+**3. Watch the animation**
 
-Generate humidity_summary.csv.
+```bash
+python -m forest_fire.animation
+```
 
-Generate humidity_analysis.png.
+## 🔁 Reproducibility
 
-🔁 Reproducibility
-The project uses:
+The experiments use a fixed random seed:
 
-Python
-
+```python
 np.random.seed(42)
-This ensures reproducible results across different machines.
+```
+
+Running the experiments again produces the same `humidity_summary.csv`.
 
 # 🤖 LLM-Assisted Research Workflow
 ## An important aspect of this project was the structured use of a Large Language Model (LLM) as an intellectual assistant during development.
