@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
-from model import ForestFireModel
+from forest_fire.model import ForestFireModel
+from forest_fire.paths import DATA_DIR, FIGURES_DIR
 
 def run_simulation(steps=150, wind=(1,0), humidity=None, filename="results.csv"):
     
@@ -21,9 +22,11 @@ def run_simulation(steps=150, wind=(1,0), humidity=None, filename="results.csv")
             break
     
     df = pd.DataFrame(data, columns=["time", "burning", "burned", "trees"])
-    df.to_csv(filename, index=False)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    output = DATA_DIR / filename
+    df.to_csv(output, index=False)
     
-    print(f"Saved results to {filename}")
+    print(f"Saved results to {output}")
 
 
 import matplotlib.pyplot as plt
@@ -33,8 +36,8 @@ def plot_comparison(file1, file2, label1="No Wind", label2="Wind"):
 
     plt.ylim(0, 50)
 
-    df1 = pd.read_csv(file1)
-    df2 = pd.read_csv(file2)
+    df1 = pd.read_csv(DATA_DIR / file1)
+    df2 = pd.read_csv(DATA_DIR / file2)
 
     plt.figure(figsize=(8,6))
     
@@ -46,5 +49,6 @@ def plot_comparison(file1, file2, label1="No Wind", label2="Wind"):
     plt.title("Comparison of Burned Area Over Time")
     plt.legend()
     
-    plt.savefig("comparison_plot.png", dpi=300)
+    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    plt.savefig(FIGURES_DIR / "comparison_plot.png", dpi=300)
     plt.show()

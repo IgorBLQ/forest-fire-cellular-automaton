@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
-from model import ForestFireModel
+from forest_fire.model import ForestFireModel
 import numpy as np
 
 model = ForestFireModel(size=100)
