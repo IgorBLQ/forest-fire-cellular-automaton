@@ -7,7 +7,7 @@ BURNED = 3
 
 class ForestFireModel:
     def __init__(self, size=100, tree_density=0.7, base_prob=0.3,
-                 wind=(1,0), wind_strength=0.5,
+                 wind=(0, 1), wind_strength=0.5,
                  fixed_humidity=None):
 
         self.size = size

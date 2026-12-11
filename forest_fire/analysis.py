@@ -3,7 +3,7 @@ import numpy as np
 from forest_fire.model import ForestFireModel
 from forest_fire.paths import DATA_DIR, FIGURES_DIR
 
-def run_simulation(steps=150, wind=(1,0), humidity=None, filename="results.csv"):
+def run_simulation(steps=150, wind=(0, 1), humidity=None, filename="results.csv"):
     
     model = ForestFireModel(size=100, wind=wind, fixed_humidity=humidity)
     
