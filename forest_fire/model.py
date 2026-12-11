@@ -6,8 +6,15 @@ BURNING = 2
 BURNED = 3
 
 class ForestFireModel:
+    """Probabilistic forest fire cellular automaton.
+
+    The wind is a vector in (row, column) coordinates, like the grid:
+    (0, 1) blows to the right, (0, -1) to the left, (1, 0) down and
+    (-1, 0) up.
+    """
+
     def __init__(self, size=100, tree_density=0.7, base_prob=0.3,
-                 wind=(1,0), wind_strength=0.5,
+                 wind=(0, 1), wind_strength=0.5,
                  fixed_humidity=None):
 
         self.size = size
@@ -60,7 +67,8 @@ class ForestFireModel:
                             
                             if self.grid[ni, nj] == BURNING:
                                 
-                                direction = np.array([di, dj])
+                                # direction the fire travels: from the burning neighbor to this tree
+                                direction = np.array([-di, -dj])
                                 direction = direction / np.linalg.norm(direction)
                                 
                                 wind_factor = 1 + self.wind_strength * np.dot(self.wind, direction)

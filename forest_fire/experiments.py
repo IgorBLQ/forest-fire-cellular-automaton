@@ -11,7 +11,7 @@ def run_multiple_simulations(humidity, runs=30, size=100):
     final_burned = []
 
     for i in range(runs):
-        model = ForestFireModel(size=size, wind=(1,0), fixed_humidity=humidity)
+        model = ForestFireModel(size=size, wind=(0, 1), fixed_humidity=humidity)
 
         while True:
             burning = np.sum(model.grid == 2)

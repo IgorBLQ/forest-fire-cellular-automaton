@@ -84,7 +84,7 @@ Interpretation:
 
 - Grid size: `100 × 100`
 - Initial tree density: `0.7`
-- Wind vector: `(1, 0)` (constant horizontal wind)
+- Wind vector: `(0, 1)` (constant wind blowing to the right; vectors use `(row, column)` coordinates)
 - 30 independent simulations per humidity level
 - Fixed random seed for reproducibility
 
